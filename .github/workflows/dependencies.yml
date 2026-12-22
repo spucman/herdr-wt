@@ -36,4 +36,8 @@ jobs:
         with:
           name: dependency-graph
           path: dependency-graph.json
-      - run: python3 scripts/dependencies.py --audit
+      - name: Audit locked dependencies
+        run: |
+          args=()
+          if [[ -f "$RUNNER_TEMP/base/Cargo.lock" ]]; then args=(--base-lock "$RUNNER_TEMP/base/Cargo.lock"); fi
+          python3 scripts/dependencies.py --audit "${args[@]}"
